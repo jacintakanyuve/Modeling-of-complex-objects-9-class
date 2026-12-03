@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Технология, 9 класс — Моделирование сложных объектов (03.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 4vw, 28px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 50px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Interactive SVG & Step controls */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 260px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .seq-pool, .seq-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .seq-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seq-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .seq-selected-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Технология</span>
+        <span class="badge">9 класс</span>
+        <span class="badge">Дата урока: 03.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Моделирование сложных объектов</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: изучите декомпозицию сложных изделий, операции 3D-формообразования и булеву алгебру в САПР, выполните инженерный практикум и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Ментальная карта и декомпозиция объектов</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Ментальная карта</span>
+        <small>Декомпозиция и виды моделей (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Операции в САПР</span>
+        <small>Формообразование и CSG (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум</span>
+        <small>3 инженерных тренажёра (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Что такое сложный объект в инженерии и технологии?</h2>
+        <p><strong>Сложный объект</strong> — это изделие, конструкция или техническая система, состоящая из множества взаимосвязанных элементов (деталей, узлов, поверхностей различной геометрической формы), которую невозможно описать одним простым геометрическим примитивом.</p>
+        <p>Ключевой метод создания и анализа сложных объектов — <strong>декомпозиция</strong>: мысленное или программное разделение сложной детали на простые базовые геометрические тела (призму, цилиндр, конус, сферу, тор) или сборочной единицы — на отдельные детали.</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Ментальная карта моделирования сложных объектов">
+            <rect x="200" y="10" width="360" height="48" rx="12" fill="#1e3a8a"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">МОДЕЛИРОВАНИЕ СЛОЖНЫХ ОБЪЕКТОВ</text>
+            <text x="380" y="49" text-anchor="middle" fill="#dbeafe" font-size="12">декомпозиция, 3D-САПР, сборка и прототипирование</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Декомпозиция</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Формообразование</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Булевы операции</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Сборка (Assembly)</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• Разбиение на призму,</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">цилиндр, конус, тор</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">• Дерево построения</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• Выдавливание, вращение</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">• По траектории (Sweep)</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• По сечениям (Loft)</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• Объединение (A &cup; B)</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">• Вычитание (A &setminus; B)</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">• Пересечение (A &cap; B)</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• Сопряжения деталей</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• 6 степеней свободы</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• Проверка коллизий</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на узлы ниже, чтобы раскрыть теорию по каждому разделу темы.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Декомпозиция и дерево построения</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Параметрическое 3D-моделирование</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Базовые операции формообразования</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Булевы операции (CSG)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Моделирование сборок и сопряжения</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Прототипирование и верификация</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Типы геометрических 3D-моделей в САПР</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Вид 3D-модели</th>
+                <th>Что описывает в пространстве</th>
+                <th>Достоинства и ограничения</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Каркасная (Wireframe)</strong></td>
+                <td>Только вершины и рёбра объекта в виде линий и дуг</td>
+                <td>Минимальная нагрузка на компьютер, но нет информации о гранях, объёме, массе и невидимых линиях</td>
+              </tr>
+              <tr>
+                <td><strong>Поверхностная (Surface)</strong></td>
+                <td>Внешние оболочки (грани) объекта нулевой толщины</td>
+                <td>Позволяет строить сложные аэродинамические обводы (кузов авто, крыло самолёта), но без внутренних физических свойств материала</td>
+              </tr>
+              <tr>
+                <td><strong>Твердотельная (Solid)</strong></td>
+                <td>Замкнутый внутренний объём, заполненный материалом с заданной плотностью</td>
+                <td>Основной стандарт машиностроения (КОМПАС-3D, SolidWorks, FreeCAD): автоматически рассчитывает массу, центр тяжести, разрезы и пересечения</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Операции в САПР и симулятор &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Четыре базовые операции 3D-формообразования</h2>
+        <p>Любой объёмный элемент в твердотельном моделировании строится на основе плоского <strong>эскиза</strong> (замкнутого контура с наложенными размерами и ограничениями). Выберите операцию ниже, чтобы изучить её геометрический принцип:</p>
+
+        <div class="step-controls" id="formButtons">
+          <button class="step-chip active" onclick="setFormStep(0, this)">1. Выдавливание (Extrude)</button>
+          <button class="step-chip" onclick="setFormStep(1, this)">2. Вращение (Revolve)</button>
+          <button class="step-chip" onclick="setFormStep(2, this)">3. По траектории (Sweep)</button>
+          <button class="step-chip" onclick="setFormStep(3, this)">4. По сечениям (Loft)</button>
+        </div>
+
+        <div class="svg-stage" id="formSvgContainer"></div>
+        <p id="formStepDesc" class="callout-info"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Интерактивный симулятор булевых операций (CSG)</h2>
+        <p>В конструктивной блочной геометрии (CSG) сложные детали формируются из базовых тел (например, <strong>Тело A — прямоугольная призма</strong> и <strong>Тело B — цилиндр</strong>) с помощью логических операций. Нажимайте на кнопки операций:</p>
+
+        <div class="step-controls" id="boolButtons">
+          <button class="step-chip active" onclick="setBoolOp('union', this)">Объединение (A &cup; B)</button>
+          <button class="step-chip" onclick="setBoolOp('sub_ab', this)">Вычитание (A &setminus; B)</button>
+          <button class="step-chip" onclick="setBoolOp('sub_ba', this)">Вычитание (B &setminus; A)</button>
+          <button class="step-chip" onclick="setBoolOp('intersect', this)">Пересечение (A &cap; B)</button>
+        </div>
+
+        <div class="svg-stage" id="boolSvgContainer"></div>
+        <div id="boolDesc" class="callout"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Моделирование сборок: степени свободы и сопряжения</h2>
+        <p>Свободное твёрдое тело в трёхмерном пространстве обладает <strong>6 степенями свободы</strong>: 3 поступательными перемещениями вдоль осей <code>X, Y, Z</code> и 3 вращательными движениями вокруг этих осей. Чтобы зафиксировать детали в 3D-сборке или задать им требуемое движение механизма, накладывают <strong>сопряжения</strong>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Вид сопряжения в САПР</th>
+                <th>Геометрический смысл</th>
+                <th>Пример применения в механизме</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Совпадение (Coincident)</strong></td>
+                <td>Две плоские грани, точки или оси лежат в одной плоскости (на одной прямой)</td>
+                <td>Установка основания корпуса на плиту, прилегание фланца к крышке</td>
+              </tr>
+              <tr>
+                <td><strong>Соосность (Concentric)</strong></td>
+                <td>Оси вращения двух цилиндрических или конических поверхностей совпадают</td>
+                <td>Посадка подшипника на вал, установка болта в отверстие</td>
+              </tr>
+              <tr>
+                <td><strong>Параллельность / Перпендикулярность</strong></td>
+                <td>Грани или оси располагаются строго под углом 0&deg; или 90&deg; друг к другу</td>
+                <td>Ориентация направляющих салазок или стойки относительно основания</td>
+              </tr>
+              <tr>
+                <td><strong>На расстоянии / Под углом</strong></td>
+                <td>Фиксация точного зазора или угла поворота между элементами деталей</td>
+                <td>Задание технологического зазора между поршнем и стенкой цилиндра</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Инженерный практикум &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1 -->
+      <div class="card">
+        <h2>Тренажёр 1. Выбор операции 3D-формообразования</h2>
+        <p>Определите для каждой инженерной детали наиболее рациональную базовую операцию построения в САПР:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить выбор операций</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="card">
+        <h2>Тренажёр 2. Алгоритм проектирования 3D-сборки сложного изделия</h2>
+        <p>Выстройте правильную технологическую последовательность создания цифровой модели сборочной единицы (нажимайте на этапы по очереди):</p>
+        <div class="seq-pool" id="seqPool"></div>
+        <h3>Выбранная последовательность:</h3>
+        <div class="seq-result" id="seqResult">
+          <p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного шага. Нажмите на первый этап выше.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-primary" onclick="checkSeqTask()">Проверить алгоритм</button>
+          <button class="btn btn-secondary" onclick="resetSeqTask()">Сбросить и начать заново</button>
+        </div>
+        <div class="feedback-box" id="seqFeedback"></div>
+      </div>
+
+      <!-- Practice 3 -->
+      <div class="card">
+        <h2>Тренажёр 3. Инженерный расчёт модели методом декомпозиции</h2>
+        <p><strong>Задача конструктора:</strong> модель кронштейна получена с помощью булевой операции вычитания (<code>A &setminus; B</code>): из сплошной стальной прямоугольной плиты <strong>A</strong> размерами <code>100 &times; 50 &times; 20 мм</code> вырезано сквозное цилиндрическое отверстие <strong>B</strong> радиусом <code>R = 10 мм</code> по всей толщине плиты (<code>h = 20 мм</code>). Рассчитайте геометрические и массовые характеристики детали.</p>
+
+        <div class="callout">
+          <strong>Справочные данные для расчёта:</strong><br>
+          1) Переведите размеры в сантиметры: <code>100 мм = 10 см</code>, <code>50 мм = 5 см</code>, <code>20 мм = 2 см</code>, <code>R = 10 мм = 1 см</code>.<br>
+          2) Объём призмы: <code>V<sub>A</sub> = a &times; b &times; h</code>; объём цилиндра: <code>V<sub>B</sub> = &pi; &times; R<sup>2</sup> &times; h</code> (принять <code>&pi; = 3,14</code>).<br>
+          3) Итоговый объём детали: <code>V = V<sub>A</sub> &minus; V<sub>B</sub></code>; масса стали: <code>m = &rho; &times; V</code> (при <code>&rho; = 7,8 г/см<sup>3</sup></code>).
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calcVolA">1. Объём исходной плиты V<sub>A</sub> (см&sup3;):</label>
+            <select id="calcVolA">
+              <option value="">-- Выберите значение --</option>
+              <option value="50">50 см&sup3;</option>
+              <option value="100">100 см&sup3;</option>
+              <option value="200">200 см&sup3;</option>
+              <option value="1000">1000 см&sup3;</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcVolB">2. Объём вычитаемого отверстия V<sub>B</sub> (см&sup3;):</label>
+            <select id="calcVolB">
+              <option value="">-- Выберите значение --</option>
+              <option value="3.14">3,14 см&sup3;</option>
+              <option value="6.28">6,28 см&sup3;</option>
+              <option value="12.56">12,56 см&sup3;</option>
+              <option value="62.8">62,80 см&sup3;</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcVolTotal">3. Итоговый объём модели V = V<sub>A</sub> &minus; V<sub>B</sub> (см&sup3;):</label>
+            <select id="calcVolTotal">
+              <option value="">-- Выберите значение --</option>
+              <option value="87.44">87,44 см&sup3;</option>
+              <option value="93.72">93,72 см&sup3;</option>
+              <option value="96.86">96,86 см&sup3;</option>
+              <option value="106.28">106,28 см&sup3;</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkCalcTask()">Проверить инженерный расчёт</button>
+        <div class="feedback-box" id="calcFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить понимание темы и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Соколов Андрей">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="9 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Технология &bull; <span id="resClass">9 класс</span></p>
+          <p><strong>Тема урока:</strong> Моделирование сложных объектов</p>
+          <p><strong>Дата проведения урока:</strong> 03.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Management
+    const stageTitles = {
+      1: "Этап 1 из 4: Ментальная карта и декомпозиция сложных объектов",
+      2: "Этап 2 из 4: Операции 3D-формообразования, булева алгебра и сборки",
+      3: "Этап 3 из 4: Инженерный практикум (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Декомпозиция и дерево построения модели",
+        body: "<p><strong>Декомпозиция</strong> — разделение сложного изделия на простые составные части (примитивы: призму, цилиндр, конус, сферу, тор).</p><ul><li><strong>В САПР (КОМПАС-3D, SolidWorks, FreeCAD):</strong> история всех операций фиксируется в <strong>дереве построения модели</strong>.</li><li><strong>Преимущество:</strong> конструктор может вернуться на любой шаг дерева (например, изменить диаметр отверстия или толщину стенки), и вся модель автоматически перестроится.</li></ul>"
+      },
+      {
+        title: "2. Параметрическое 3D-моделирование",
+        body: "<p><strong>Параметризация</strong> — создание модели с использованием математических зависимостей и геометрических ограничений между элементами.</p><ul><li><strong>Геометрические ограничения:</strong> параллельность, перпендикулярность, касательность, симметрия, концентричность.</li><li><strong>Размерные уравнения:</strong> например, ширина паза задаётся формулой <code>b = 0,2 &times; L</code> — при изменении длины <code>L</code> паз масштабируется автоматически.</li></ul>"
+      },
+      {
+        title: "3. Базовые операции формообразования",
+        body: "<p>Объёмные элементы строятся путём преобразования плоских замкнутых эскизов:</p><ul><li><strong>Выдавливание (Extrude):</strong> перемещение эскиза по нормали к его плоскости (призмы, плиты, бобышки).</li><li><strong>Вращение (Revolve):</strong> вращение эскиза вокруг оси на угол до 360&deg; (валы, шкивы, втулки, сосуды).</li><li><strong>По траектории (Sweep):</strong> движение сечения вдоль направляющей кривой (трубы, пружины, кабели).</li><li><strong>По сечениям (Loft):</strong> плавное соединение нескольких сечений разной формы (переходники, лопасти).</li></ul>"
+      },
+      {
+        title: "4. Булевы операции конструктивной геометрии (CSG)",
+        body: "<p>Позволяют комбинировать несколько объёмных тел в единую сложную деталь:</p><ul><li><strong>Объединение (A &cup; B):</strong> слияние двух тел в одно монолитное тело (добавление рёбер жёсткости, приливов).</li><li><strong>Вычитание (A &setminus; B):</strong> удаление объёма второго тела из первого (формирование отверстий, пазов, полостей).</li><li><strong>Пересечение (A &cap; B):</strong> сохранение только общей для обоих тел области пространства.</li></ul>"
+      },
+      {
+        title: "5. Моделирование сборочных единиц и сопряжения",
+        body: "<p><strong>Сборка</strong> объединяет несколько отдельных 3D-деталей и стандартных изделий (болтов, гаек, подшипников) в единый механизм.</p><ul><li>Свободная деталь в 3D имеет <strong>6 степеней свободы</strong> (3 перемещения и 3 вращения).</li><li>Накладывая <strong>сопряжения</strong> (совпадение, соосность, параллельность, расстояние), конструктор лишает деталь лишних степеней свободы или имитирует работу механизма.</li></ul>"
+      },
+      {
+        title: "6. Верификация модели и аддитивное прототипирование",
+        body: "<p>Перед запуском в производство цифровую модель проверяют:</p><ul><li><strong>Проверка на коллизии (интерференцию):</strong> автоматический поиск взаимного проникновения деталей в сборке.</li><li><strong>Физическое прототипирование:</strong> экспорт модели в формат <code>STL</code> или <code>STEP</code> для 3D-печати (FDM/SLA) и натурных испытаний.</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // 4 Forming Operations Interactive Visualizer
+    const formSteps = [
+      {
+        desc: "<strong>1. Операция выдавливания (Extrude):</strong> плоский замкнутый контур (эскиз) перемещается прямолинейно перпендикулярно своей плоскости на заданное расстояние <em>H</em>. Применяется для корпусных плит, фланцев, призм и сквозных вырезов.",
+        svg: `<svg viewBox="0 0 680 185" width="680" height="185">
+          <polygon points="110,130 210,130 245,95 145,95" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="175" y="155" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Плоский эскиз (прямоугольник)</text>
+          <line x1="275" y1="95" x2="355" y2="95" stroke="#0f766e" stroke-width="3"/>
+          <polygon points="362,95 350,89 350,101" fill="#0f766e"/>
+          <text x="318" y="82" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="bold">Выдавить H</text>
+          <polygon points="410,130 510,130 545,95 445,95" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+          <polygon points="410,60 510,60 545,25 445,25" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="410" y1="130" x2="410" y2="60" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="510" y1="130" x2="510" y2="60" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="545" y1="95" x2="545" y2="25" stroke="#1d4ed8" stroke-width="2"/>
+          <line x1="445" y1="95" x2="445" y2="25" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="480" y="155" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Объёмная призма (3D-тело)</text>
+        </svg>`
+      },
+      {
+        desc: "<strong>2. Операция вращения (Revolve):</strong> плоский контур вращается вокруг осевой линии на угол от 1&deg; до 360&deg;. Идеальна для деталей типа тел вращения: валов, шкивов, колёс, колец, колб и бутылок.",
+        svg: `<svg viewBox="0 0 680 185" width="680" height="185">
+          <line x1="165" y1="25" x2="165" y2="150" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,3"/>
+          <polygon points="165,45 215,45 215,85 235,85 235,125 165,125" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <path d="M 140 38 C 140 24, 190 24, 190 38" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="175" y="168" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Половина профиля + ось вращения</text>
+          <line x1="275" y1="90" x2="355" y2="90" stroke="#0f766e" stroke-width="3"/>
+          <polygon points="362,90 350,84 350,96" fill="#0f766e"/>
+          <text x="318" y="77" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="bold">360&deg;</text>
+          <ellipse cx="480" cy="45" rx="50" ry="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <path d="M 430 45 L 430 85 L 410 85 L 410 125 A 70 16 0 0 0 550 125 L 550 85 L 530 85 L 530 45" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="480" cy="85" rx="70" ry="14" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="480" y="168" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Ступенчатый цилиндр (тело вращения)</text>
+        </svg>`
+      },
+      {
+        desc: "<strong>3. Операция по траектории (Sweep / кинематическая):</strong> плоское сечение (например, круг или кольцо) перемещается вдоль заданной пространственной направляющей кривой. Используется для труб, пружин, ручек и кабелей.",
+        svg: `<svg viewBox="0 0 680 185" width="680" height="185">
+          <circle cx="115" cy="120" r="18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+          <path d="M 115 120 C 115 55, 225 55, 225 120" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <text x="170" y="158" text-anchor="middle" fill="#115e59" font-size="13" font-weight="bold">Сечение (круг) + траектория (дуга)</text>
+          <line x1="275" y1="90" x2="355" y2="90" stroke="#0f766e" stroke-width="3"/>
+          <polygon points="362,90 350,84 350,96" fill="#0f766e"/>
+          <path d="M 415 125 C 415 45, 555 45, 555 125" fill="none" stroke="#0f766e" stroke-width="28" stroke-linecap="round"/>
+          <path d="M 415 125 C 415 45, 555 45, 555 125" fill="none" stroke="#ccfbf1" stroke-width="22" stroke-linecap="round"/>
+          <circle cx="415" cy="125" r="12" fill="#5eead4" stroke="#0f766e" stroke-width="2"/>
+          <text x="485" y="158" text-anchor="middle" fill="#115e59" font-size="13" font-weight="bold">Изогнутая труба / дужка</text>
+        </svg>`
+      },
+      {
+        desc: "<strong>4. Операция по сечениям (Loft):</strong> построение гладкой оболочки или твёрдого тела, последовательно соединяющего несколько плоских сечений разной формы и размера, расположенных на параллельных плоскостях (переходники, лопасти, корпуса судов).",
+        svg: `<svg viewBox="0 0 680 185" width="680" height="185">
+          <rect x="115" y="110" width="90" height="35" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+          <ellipse cx="160" cy="45" rx="28" ry="12" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+          <line x1="115" y1="110" x2="132" y2="45" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="205" y1="110" x2="188" y2="45" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="165" y="168" text-anchor="middle" fill="#1e1b4b" font-size="13" font-weight="bold">Сечение 1 (прямоугольник) + Сечение 2 (круг)</text>
+          <line x1="275" y1="90" x2="355" y2="90" stroke="#0f766e" stroke-width="3"/>
+          <polygon points="362,90 350,84 350,96" fill="#0f766e"/>
+          <polygon points="425,110 535,110 510,45 450,45" fill="#c7d2fe" stroke="#3730a3" stroke-width="2"/>
+          <rect x="425" y="110" width="110" height="28" fill="#a5b4fc" stroke="#3730a3" stroke-width="2"/>
+          <ellipse cx="480" cy="45" rx="30" ry="11" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+          <text x="480" y="168" text-anchor="middle" fill="#1e1b4b" font-size="13" font-weight="bold">Плавный переходник (Loft)</text>
+        </svg>`
+      }
+    ];
+
+    function setFormStep(idx, btnEl) {
+      document.querySelectorAll('#formButtons .step-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('formSvgContainer').innerHTML = formSteps[idx].svg;
+      document.getElementById('formStepDesc').innerHTML = formSteps[idx].desc;
+    }
+
+    // Boolean CSG Simulator
+    const boolConfigs = {
+      union: {
+        desc: "<strong>Объединение (A &cup; B):</strong> два исходных примитива (квадрат A и круг B) сливаются в единый контур без внутренних перегородок. Общая площадь/объём меньше суммы исходных на величину их перекрытия: <code>V = V<sub>A</sub> + V<sub>B</sub> &minus; V<sub>A&cap;B</sub></code>.",
+        svg: `<svg viewBox="0 0 680 175" width="680" height="175">
+          <rect x="70" y="38" width="90" height="90" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="165" cy="83" r="45" fill="#fef3c7" stroke="#d97706" stroke-width="2" fill-opacity="0.7"/>
+          <text x="135" y="154" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">Исходные тела A и B</text>
+          <text x="275" y="90" text-anchor="middle" fill="#1e3a8a" font-size="22" font-weight="bold">&rArr;</text>
+          <path d="M 380 38 H 470 V 40 A 45 45 0 1 1 470 126 V 128 H 380 Z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>
+          <text x="455" y="154" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Результат объединения A &cup; B</text>
+        </svg>`
+      },
+      sub_ab: {
+        desc: "<strong>Вычитание (A &setminus; B):</strong> из тела A удаляется область, занятая телом B. Так в деталях формируют отверстия, пазы и технологические выемки: <code>V = V<sub>A</sub> &minus; V<sub>A&cap;B</sub></code>.",
+        svg: `<svg viewBox="0 0 680 175" width="680" height="175">
+          <rect x="70" y="38" width="90" height="90" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="165" cy="83" r="45" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" fill-opacity="0.75"/>
+          <text x="135" y="154" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">Тело A минус инструмент B</text>
+          <text x="275" y="90" text-anchor="middle" fill="#1e3a8a" font-size="22" font-weight="bold">&rArr;</text>
+          <path d="M 380 38 H 470 V 40 A 45 45 0 0 0 470 126 V 128 H 380 Z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>
+          <text x="440" y="154" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Результат вычитания A &setminus; B</text>
+        </svg>`
+      },
+      sub_ba: {
+        desc: "<strong>Вычитание (B &setminus; A):</strong> операция вычитания некоммутативна (<code>A &setminus; B &ne; B &setminus; A</code>). Здесь из цилиндра B удаляется объём призмы A — получается сегмент с плоским срезом (лыской).",
+        svg: `<svg viewBox="0 0 680 175" width="680" height="175">
+          <rect x="70" y="38" width="90" height="90" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="165" cy="83" r="45" fill="#fef3c7" stroke="#d97706" stroke-width="2" fill-opacity="0.8"/>
+          <text x="135" y="154" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">Тело B минус призма A</text>
+          <text x="275" y="90" text-anchor="middle" fill="#1e3a8a" font-size="22" font-weight="bold">&rArr;</text>
+          <path d="M 470 40 A 45 45 0 1 1 470 126 Z" fill="#fcd34d" stroke="#92400e" stroke-width="3"/>
+          <text x="480" y="154" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Результат вычитания B &setminus; A</text>
+        </svg>`
+      },
+      intersect: {
+        desc: "<strong>Пересечение (A &cap; B):</strong> в результате остаётся только та часть пространства, которая одновременно принадлежит и телу A, и телу B.",
+        svg: `<svg viewBox="0 0 680 175" width="680" height="175">
+          <rect x="70" y="38" width="90" height="90" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="165" cy="83" r="45" fill="#fef3c7" stroke="#d97706" stroke-width="2" fill-opacity="0.7"/>
+          <text x="135" y="154" text-anchor="middle" fill="#334155" font-size="13" font-weight="bold">Общая область A и B</text>
+          <text x="275" y="90" text-anchor="middle" fill="#1e3a8a" font-size="22" font-weight="bold">&rArr;</text>
+          <path d="M 470 40 A 45 45 0 0 0 470 126 Z" fill="#6ee7b7" stroke="#065f46" stroke-width="3"/>
+          <text x="455" y="154" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">Результат пересечения A &cap; B</text>
+        </svg>`
+      }
+    };
+
+    function setBoolOp(key, btnEl) {
+      document.querySelectorAll('#boolButtons .step-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('boolSvgContainer').innerHTML = boolConfigs[key].svg;
+      document.getElementById('boolDesc').innerHTML = boolConfigs[key].desc;
+    }
+
+    // Practice 1: Operation Selection
+    const sortItemsData = [
+      { id: 0, text: "Ступенчатый токарный вал с кольцевыми канавками", type: "rev" },
+      { id: 1, text: "Изогнутый в двух плоскостях трубопровод постоянного сечения", type: "sweep" },
+      { id: 2, text: "Переходник с квадратного фланца в основании на круглый патрубок сверху", type: "loft" },
+      { id: 3, text: "Плоская монтажная плата постоянной толщины с прямоугольными окнами", type: "ext" },
+      { id: 4, text: "Винтовая цилиндрическая пружина сжатия", type: "sweep" },
+      { id: 5, text: "Аэродинамический обтекатель с плавным изменением формы сечений", type: "loft" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      const container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(item => `
+        <div class="sort-item">
+          <div class="sort-item-text">${item.text}</div>
+          <div class="sort-btns">
+            <button class="choice-pill" id="sort-${item.id}-ext" onclick="pickSort(${item.id}, 'ext')">Выдавливание</button>
+            <button class="choice-pill" id="sort-${item.id}-rev" onclick="pickSort(${item.id}, 'rev')">Вращение</button>
+            <button class="choice-pill" id="sort-${item.id}-sweep" onclick="pickSort(${item.id}, 'sweep')">По траектории</button>
+            <button class="choice-pill" id="sort-${item.id}-loft" onclick="pickSort(${item.id}, 'loft')">По сечениям</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      ['ext', 'rev', 'sweep', 'loft'].forEach(k => {
+        document.getElementById(`sort-${id}-${k}`).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkSortTask() {
+      const fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите операцию формообразования для всех 6 деталей.";
+        return;
+      }
+      let correct = 0;
+      sortItemsData.forEach(item => {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 деталей сопоставлены с оптимальной 3D-операцией безошибочно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = `Верно определено ${correct} из 6. Помните: постоянное сечение вдоль кривой — по траектории (Sweep); переход между разными сечениями — по сечениям (Loft).`;
+      }
+    }
+
+    // Practice 2: Sequence
+    const seqStepsCorrect = [
+      "1. Выполнить декомпозицию изделия и определить перечень деталей сборки",
+      "2. Построить параметрические 3D-модели отдельных деталей по эскизам",
+      "3. Создать файл сборки и разместить в нём базовую (неподвижную) и остальные детали",
+      "4. Наложить сопряжения (совпадение, соосность) для ограничения степеней свободы",
+      "5. Проверить сборку на пересечения (коллизии) и оформить спецификацию с чертежами"
+    ];
+    const seqShuffled = [
+      seqStepsCorrect[2],
+      seqStepsCorrect[0],
+      seqStepsCorrect[4],
+      seqStepsCorrect[1],
+      seqStepsCorrect[3]
+    ];
+    let selectedSeq = [];
+
+    function renderSeqTask() {
+      const pool = document.getElementById('seqPool');
+      pool.innerHTML = seqShuffled.map((text, idx) => {
+        const cleanText = text.replace(/^\d+\.\s*/, '');
+        const already = selectedSeq.includes(text);
+        return `<button class="seq-btn" ${already ? 'disabled' : ''} onclick="chooseSeqStep(${idx})">${cleanText}</button>`;
+      }).join('');
+
+      const res = document.getElementById('seqResult');
+      if (selectedSeq.length === 0) {
+        res.innerHTML = '<p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного шага. Нажмите на первый этап выше.</p>';
+      } else {
+        res.innerHTML = selectedSeq.map((text, i) => {
+          const cleanText = text.replace(/^\d+\.\s*/, '');
+          return `<div class="seq-selected-item">Шаг ${i + 1}: ${cleanText}</div>`;
+        }).join('');
+      }
+    }
+
+    function chooseSeqStep(shuffledIdx) {
+      const item = seqShuffled[shuffledIdx];
+      if (!selectedSeq.includes(item)) {
+        selectedSeq.push(item);
+        renderSeqTask();
+      }
+    }
+
+    function resetSeqTask() {
+      selectedSeq = [];
+      document.getElementById('seqFeedback').className = "feedback-box";
+      renderSeqTask();
+    }
+
+    function checkSeqTask() {
+      const fb = document.getElementById('seqFeedback');
+      if (selectedSeq.length < seqStepsCorrect.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите все 5 этапов проектирования сборки по порядку.";
+        return;
+      }
+      const isOk = selectedSeq.every((val, i) => val === seqStepsCorrect[i]);
+      if (isOk) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! Инженерный маршрут моделирования сборки выстроен абсолютно верно.";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Порядок пока неточный. Начните с декомпозиции, затем создайте модели деталей, вставьте их в сборку, наложите сопряжения и проверьте на коллизии.";
+      }
+    }
+
+    // Practice 3: Decomposition Volume Calculator
+    function checkCalcTask() {
+      const va = document.getElementById('calcVolA').value;
+      const vb = document.getElementById('calcVolB').value;
+      const vt = document.getElementById('calcVolTotal').value;
+      const fb = document.getElementById('calcFeedback');
+
+      if (!va || !vb || !vt) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите значения во всех трёх полях расчёта.";
+        return;
+      }
+
+      if (va === "100" && vb === "6.28" && vt === "93.72") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Верно! V_A = 10 × 5 × 2 = 100 см³; V_B = 3,14 × 1² × 2 = 6,28 см³; V = 100 − 6,28 = 93,72 см³ (масса стальной детали: 93,72 × 7,8 ≈ 731 г).";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибка в расчёте. Проверьте: 1) V_A = 10 × 5 × 2 = 100 см³; 2) V_B = 3,14 × 1² × 2 = 6,28 см³; 3) V = 100 − 6,28 = 93,72 см³.";
+      }
+    }
+
+    // Quiz Data (7 questions, 9th grade level)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Как называется метод проектирования, при котором сложный объект мысленно или программно разделяют на простые геометрические примитивы?",
+        options: [
+          "Шлифование",
+          "Декомпозиция",
+          "Рендеринг",
+          "Штриховка"
+        ],
+        answer: 1,
+        explain: "Декомпозиция — разбиение сложного объекта или системы на более простые составляющие элементы (примитивы или детали)."
+      },
+      {
+        type: "single",
+        q: "2. Какой вид 3D-модели хранит информацию о внутреннем объёме детали, её массе, плотности материала и центре тяжести?",
+        options: [
+          "Каркасная модель (Wireframe)",
+          "Твердотельная модель (Solid)",
+          "Растровое изображение",
+          "Скелетный эскиз"
+        ],
+        answer: 1,
+        explain: "Только твердотельная модель описывает замкнутый объём с физическими свойствами материала."
+      },
+      {
+        type: "single",
+        q: "3. Какую операцию формообразования необходимо применить, чтобы построить плавный переход от квадратного основания к круглому верхнему отверстию?",
+        options: [
+          "Вращение (Revolve)",
+          "По сечениям (Loft)",
+          "Выдавливание по нормали (Extrude)",
+          "Зеркальное отражение"
+        ],
+        answer: 1,
+        explain: "Операция по сечениям (Loft) строит плавную геометрическую форму между двумя и более разнородными сечениями."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВЕ булевы операции конструктивной геометрии (CSG), используемые для преобразования объёмных тел:",
+        options: [
+          "Вычитание (A \ B)",
+          "Центрирование текста",
+          "Объединение (A ∪ B)",
+          "Масштабирование листа чертежа"
+        ],
+        answers: [0, 2],
+        explain: "К булевым операциям над 3D-телами относятся объединение, вычитание и пересечение."
+      },
+      {
+        type: "single",
+        q: "5. Сколько степеней свободы имеет абсолютно свободное твёрдое тело в трёхмерном пространстве (3D-сборке) до наложения сопряжений?",
+        options: [
+          "3 степени свободы",
+          "4 степени свободы",
+          "6 степеней свободы",
+          "8 степеней свободы"
+        ],
+        answer: 2,
+        explain: "В 3D-пространстве тело может совершать 3 независимых поступательных перемещения (вдоль X, Y, Z) и 3 вращения вокруг этих осей — итого 6 степеней свободы."
+      },
+      {
+        type: "number",
+        q: "6. Куб с ребром 4 см объединили с призмой объёмом 20 см³. Объём их взаимного пересечения составил 8 см³. Чему равен объём полученного сложного тела (в см³)? (Введите только число)",
+        validAnswers: ["76"],
+        explain: "Объём куба V_A = 4³ = 64 см³. По формуле объединения V = V_A + V_B − V_пересечения = 64 + 20 − 8 = 76 см³."
+      },
+      {
+        type: "single",
+        q: "7. В чём главное преимущество параметрического 3D-моделирования при работе над сложным проектом?",
+        options: [
+          "Не нужно задавать размеры на эскизах",
+          "При изменении одного управляющего параметра автоматически перестраивается вся связанная геометрия детали и сборки",
+          "Модель можно сохранить только в виде чёрно-белого рисунка",
+          "Отпадает необходимость проверять сборку на пересечение деталей"
+        ],
+        answer: 1,
+        explain: "Параметризация связывает размеры и ограничения математическими зависимостями, обеспечивая быструю модификацию конструкции."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, idx) => {
+        let inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="checkbox" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "number") {
+          inputsHtml = `<input type="text" id="q_num_${idx}" class="text-input" placeholder="Введите число (например: 76)">`;
+        }
+        return `
+          <div class="quiz-question" id="q_block_${idx}">
+            <h4>${item.q}</h4>
+            ${inputsHtml}
+            <div class="q-explain" id="q_exp_${idx}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+
+      quizData.forEach((item, idx) => {
+        const expEl = document.getElementById(`q_exp_${idx}`);
+        let isCorrect = false;
+
+        if (item.type === "single") {
+          const checked = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          const checkedNodes = Array.from(document.querySelectorAll(`input[name="q_${idx}"]:checked`));
+          const vals = checkedNodes.map(n => Number(n.value)).sort((a, b) => a - b);
+          const expected = [...item.answers].sort((a, b) => a - b);
+          if (vals.length === expected.length && vals.every((v, i) => v === expected[i])) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          const raw = (document.getElementById(`q_num_${idx}`).value || "").trim().toLowerCase();
+          if (item.validAnswers.includes(raw)) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      const total = quizData.length;
+      const pct = Math.round((score / total) * 100);
+      let gradeText = "";
+      let gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      const sName = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim() || "9 класс";
+      const practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = `${practiceCount} из 3 тренажёров выполнено`;
+      document.getElementById('resScoreText').textContent = `${score} из ${total} баллов (${pct}%)`;
+
+      const badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      const resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    setFormStep(0, document.querySelector('#formButtons .step-chip'));
+    setBoolOp('union', document.querySelector('#boolButtons .step-chip'));
+    renderSortTask();
+    renderSeqTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
